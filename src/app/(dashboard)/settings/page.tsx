@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useEffect, useTransition } from 'react';
+import { useState, useEffect, useTransition, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -248,7 +248,7 @@ function JudicialIntegrationsForm() {
 }
 
 
-export default function SettingsPage() {
+function SettingsContent() {
   const [webhookUrl, setWebhookUrl] = useState('');
   const searchParams = useSearchParams();
   const defaultTab = searchParams.get('tab') || 'profile';
@@ -390,5 +390,13 @@ export default function SettingsPage() {
         </TabsContent>
       </Tabs>
     </div>
+  );
+}
+
+export default function SettingsPage() {
+  return (
+    <Suspense fallback={<div className="flex items-center justify-center h-64"><p>Cargando...</p></div>}>
+      <SettingsContent />
+    </Suspense>
   );
 }

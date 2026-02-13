@@ -25,7 +25,11 @@ export default function RootLayout({
         <main className="flex-grow">
           {children}
         </main>
-        <footer className="w-full py-4 px-6 text-center text-sm text-muted-foreground">
+        <footer className="w-full py-4 px-6 text-center text-sm text-muted-foreground space-x-4">
+          <Link href="/intake" className="hover:text-primary underline">Consulta Legal (Intake IA)</Link>
+          <span>|</span>
+          <Link href="/panel" className="hover:text-primary underline">Panel del Abogado</Link>
+          <span>|</span>
           <Link href="/admin" className="hover:text-primary underline">Acceso Administrador</Link>
         </footer>
         <Toaster />
